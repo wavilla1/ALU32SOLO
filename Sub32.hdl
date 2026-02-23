@@ -1,0 +1,9 @@
+// Resta de 32 bits: out = a - b
+CHIP Sub32 {
+    IN a[32], b[32];
+    OUT out[32], cout;
+
+    PARTS:
+    Not32(in=b, out=notB);
+    Add32Cin(a=a, b=notB, cin=true, out=out, cout=cout);
+}

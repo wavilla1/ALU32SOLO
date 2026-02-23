@@ -1,0 +1,51 @@
+// ALU 32 bits para equipo de 2 personas
+// Entradas: X, Y, Z
+// Salidas: out, zr, ng
+// op[2..0] define la operación (op[3] reservado)
+// 000: X AND Y
+// 001: X OR Y
+// 010: X XOR Y
+// 011: X + Y
+// 100: X - Y
+// 101: X + Y + Z
+// 110: Z - X + Y
+// 111: Y - X
+CHIP ALU32_G2 {
+    IN X[32], Y[32], Z[32], op[4];
+    OUT out[32], zr, ng;
+
+    PARTS:
+    // Etapa de procesamiento paralelo
+    And32(a=X, b=Y, out=rAnd);
+    Or32(a=X, b=Y, out=rOr);
+    Xor32(a=X, b=Y, out=rXor);
+
+    Add32(a=X, b=Y, out=rAddXY, cout=unused0);
+    Sub32(a=X, b=Y, out=rSubXY, cout=unused1);
+
+    Add32(a=rAddXY, b=Z, out=rAddXYZ, cout=unused2);
+
+    Sub32(a=Z, b=X, out=rZminusX, cout=unused3);
+    Add32(a=rZminusX, b=Y, out=rZminusXplusY, cout=unused4);
+
+    Sub32(a=Y, b=X, out=rYminusX, cout=unused5);
+
+    // Etapa de selección (muxing)
+    Mux32(a=rAnd, b=rOr, sel=op[0], out=m0);
+    Mux32(a=rXor, b=rAddXY, sel=op[0], out=m1);
+    Mux32(a=rSubXY, b=rAddXYZ, sel=op[0], out=m2);
+    Mux32(a=rZminusXplusY, b=rYminusX, sel=op[0], out=m3);
+
+    Mux32(a=m0, b=m1, sel=op[1], out=m4);
+    Mux32(a=m2, b=m3, sel=op[1], out=m5);
+
+    Mux32(a=m4, b=m5, sel=op[2], out=out);
+
+    // Etapa de flags
+    Or16Way(in=out[0..15], out=oLo);
+    Or16Way(in=out[16..31], out=oHi);
+    Or(a=oLo, b=oHi, out=anyBit);
+    Not(in=anyBit, out=zr);
+
+    And(a=out[31], b=true, out=ng);
+}

@@ -1,0 +1,71 @@
+<mxfile host="app.diagrams.net" modified="2026-02-23T12:00:00.000Z" agent="GPT-5.3-Codex" version="24.7.17" type="device">
+  <diagram id="alu32g2" name="Arquitectura ALU32_G2">
+    <mxGraphModel dx="1280" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="ALU32_G2 (32 bits) - Arquitectura Jerárquica" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="450" y="30" width="700" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="in" value="Entradas&#xa;X[32], Y[32], Z[32], op[2..0]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="80" y="180" width="260" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pre" value="Etapa de Pre-condicionamiento&#xa;(inversión/complemento para resta)&#xa;Sub32 usa Not32 + Add32Cin" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13" vertex="1" parent="1">
+          <mxGeometry x="400" y="130" width="300" height="140" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="proc" value="Etapa de Procesamiento (paralelo)&#xa;And32, Or32, Xor32&#xa;Add32 (X+Y), Sub32 (X-Y)&#xa;Add32(AddXY,Z) =&gt; X+Y+Z&#xa;Add32(Sub32(Z,X),Y) =&gt; Z-X+Y" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13" vertex="1" parent="1">
+          <mxGeometry x="760" y="100" width="360" height="200" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="mux" value="Etapa de Selección (Muxing)&#xa;Red de Mux32 por op[2..0]&#xa;Selecciona resultado final out[32]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13" vertex="1" parent="1">
+          <mxGeometry x="1180" y="145" width="290" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="flags" value="Etapa de Flags&#xa;zr = (out == 0)&#xa;ng = out[31]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13" vertex="1" parent="1">
+          <mxGeometry x="1180" y="320" width="290" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="out" value="Salidas&#xa;out[32], zr, ng" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="1530" y="210" width="220" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ops" value="Tabla de control (op)&#xa;000: X AND Y&#xa;001: X OR Y&#xa;010: X XOR Y&#xa;011: X + Y&#xa;100: X - Y&#xa;101: X + Y + Z&#xa;110: Z - X + Y&#xa;111: Y - X" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="760" y="330" width="360" height="180" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="in" target="pre">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="pre" target="proc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e3" value="resultados parciales" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="proc" target="mux">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e4" value="out[32]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="mux" target="out">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e5" value="out[32]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="mux" target="flags">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e6" value="zr, ng" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="flags" target="out">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e7" value="op[2..0]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;dashed=1;" edge="1" parent="1" source="in" target="mux">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

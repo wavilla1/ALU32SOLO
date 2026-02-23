@@ -1,0 +1,9 @@
+// Multiplexor de 2 a 1 para buses de 32 bits
+CHIP Mux32 {
+    IN a[32], b[32], sel;
+    OUT out[32];
+
+    PARTS:
+    Mux16(a=a[0..15], b=b[0..15], sel=sel, out=out[0..15]);
+    Mux16(a=a[16..31], b=b[16..31], sel=sel, out=out[16..31]);
+}

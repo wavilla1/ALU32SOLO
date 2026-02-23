@@ -1,0 +1,8 @@
+// Sumador de 32 bits (sin carry-in externo)
+CHIP Add32 {
+    IN a[32], b[32];
+    OUT out[32], cout;
+
+    PARTS:
+    Add32Cin(a=a, b=b, cin=false, out=out, cout=cout);
+}
