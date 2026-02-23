@@ -1,6 +1,6 @@
-load ALU32_G2.hdl,
-output-file ALU32_G2.out,
-compare-to ALU32_G2.cmp,
+load ALU32.hdl,
+output-file ALU32.out,
+compare-to ALU32.cmp,
 output-list op%B4.4.4 X%D1.7.1 Y%D1.7.1 Z%D1.7.1 out%D1.8.1 zr%B1.1.1 ng%B1.1.1;
 
 set X 6,

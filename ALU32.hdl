@@ -10,7 +10,7 @@
 // 101: X + Y + Z
 // 110: Z - X + Y
 // 111: Y - X
-CHIP ALU32_G2 {
+CHIP ALU32 {
     IN X[32], Y[32], Z[32], op[4];
     OUT out[32], zr, ng;
 

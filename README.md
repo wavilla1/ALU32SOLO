@@ -21,16 +21,16 @@ La solución se construye por capas:
 	- `And32.hdl`, `Or32.hdl`, `Xor32.hdl`, `Not32.hdl`, `Mux32.hdl`
 
 3. **Top level de ALU**
-	- `ALU32_G2.hdl`
+	- `ALU32.hdl`
 	- Ejecuta operaciones en paralelo y selecciona por red de multiplexores.
 	- Calcula flags `zr` (resultado cero) y `ng` (bit de signo).
 
 ## 2) Interfaz del chip principal
 
 ```hdl
-CHIP ALU32_G2 {
-	 IN X[32], Y[32], Z[32], op[4];
-	 OUT out[32], zr, ng;
+CHIP ALU32 {
+	IN X[32], Y[32], Z[32], op[4];
+	OUT out[32], zr, ng;
 }
 ```
 
@@ -56,8 +56,8 @@ Flags:
 
 ## 4) Archivos de prueba
 
-- `ALU32_G2.tst`
-- `ALU32_G2.cmp`
+- `ALU32.tst`
+- `ALU32.cmp`
 
 En el Hardware Simulator:
 
@@ -78,4 +78,4 @@ Guion sugerido:
 
 - HDL completos: todos los `.hdl` de este repositorio
 - Video de sustentación (YouTube oculto o Drive)
-- Diagrama de arquitectura: `ALU32_G2_Arquitectura.drawio`
+- Diagrama de arquitectura: `ALU32_G2_Arquitectura.drawio` (corresponde a ALU32)
